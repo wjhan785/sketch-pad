@@ -2,14 +2,16 @@ const sizeArray = [0, 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121];
 const grid = document.getElementById('grid')
 const slider = document.getElementById('slider')
 const display = document.getElementById('slider-display');
+const picker = document.getElementById('color-picker');
 let size = 4;
+let color = "black"
 let mouseDown = false
 
 document.body.onmousedown = () => (mouseDown = true)
 document.body.onmouseup = () => (mouseDown = false)
 
-slider.addEventListener('input', () => {
-  const value = sizeArray[slider.value];
+slider.addEventListener('input', (e) => {
+  const value = sizeArray[e.target.value];
 
   display.textContent = value;
   grid.innerHTML = '';
@@ -29,10 +31,14 @@ function setupGrid(size) {
   }
 }
 
+picker.addEventListener('input', (e) => {
+  color = e.target.value;
+})
+
 function changeColor(e) {
     if (e.type === 'mouseover' && !mouseDown) return
 
-    e.target.style.backgroundColor = "black"
+    e.target.style.backgroundColor = color;
 }
 
 window.onload = () => {
