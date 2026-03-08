@@ -46,6 +46,24 @@ input[type="range"] {
     cursor: pointer;
 }
 
+button {
+    padding: 10px 24px;
+    background: #626262;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #535353;
+}
+
+button:active {
+    background: black;
+}
+
 .grid {
     display: grid;
     width: 500px;
